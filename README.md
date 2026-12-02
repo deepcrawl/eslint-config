@@ -61,6 +61,25 @@ Apart from ESLint, it is recommended to use the following Prettier configuration
 
 with `lint-staged` pre-commit hook done via `husky`.
 
+## Migrating from v17
+
+v18 requires TypeScript 6 and upgrades `@stylistic/eslint-plugin` to v6. To
+upgrade:
+
+1. Bump `typescript` to `>=6.0`. `@vitest/eslint-plugin` now declares
+   TypeScript 6 as its minimum, so TypeScript 5.9 produces a peer
+   dependency warning.
+2. If your `eslint.config.*` sets `@stylistic/*` rules of its own, check
+   them against the
+   [v6.0.0 release notes](https://github.com/eslint-stylistic/eslint-stylistic/releases/tag/v6.0.0).
+   `jsx-indent`, `jsx-props-no-multi-spaces` and `jsx-sort-props` were
+   removed, so ESLint reports an error if you still enable them. Deprecated
+   options were removed from `eol-last`, `indent`, `line-comment-position`
+   and `quotes`. The defaults of `dot-location` and `no-multi-spaces` also
+   changed.
+3. `@stylistic/max-statements-per-line` can now be fixed automatically:
+   `eslint --fix` moves each extra statement onto its own line.
+
 ## Migrating from v16
 
 v17 replaces `eslint-plugin-jest` with `@vitest/eslint-plugin`. To upgrade:
